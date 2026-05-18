@@ -49,6 +49,7 @@ return {
   {
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
+    branch = 'main',
     config = require('config.treesitter').main,
     event = { 'BufReadPost', 'BufNewFile' },
   },
