@@ -22,3 +22,7 @@ quick-terminal-size = 40%
 
 # Claude shift+enter newline
 keybind = shift+enter=text:\x1b\r
+
+# Vim-style ctrl+[ as Esc (Ghostty's Kitty keyboard protocol otherwise
+# disambiguates ctrl+[ from Escape, so apps like Claude Code don't see Esc)
+keybind = ctrl+left_bracket=text:\x1b
