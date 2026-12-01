@@ -38,6 +38,10 @@ keybinds clear-defaults=true {
         bind "w" { ToggleFloatingPanes; SwitchToMode "Normal"; }
         bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "Normal"; }
         bind "c" { SwitchToMode "RenamePane"; PaneNameInput 0;}
+        bind "a" { WatchPane; SwitchToMode "Normal"; }
+        bind "u" { MutePane; SwitchToMode "Normal"; }
+        bind "o" { ToggleStackListOrientation; SwitchToMode "Normal"; }
+        bind "Z" { ToggleBars; SwitchToMode "Normal"; }
         bind "i" { TogglePanePinned; SwitchToMode "Normal"; }
 
         bind "1" { GoToTab 1; SwitchToMode "Normal"; }
@@ -145,6 +149,10 @@ keybinds clear-defaults=true {
         bind "Ctrl b" { SwitchToMode "Normal"; }
         bind "Ctrl s" { SwitchToMode "Scroll"; }
         bind "Ctrl q" { Quit; }
+        bind "i" { ToggleSessionCard; SwitchToMode "Normal"; }
+        bind "n" { GoToNextAttention; SwitchToMode "Normal"; }
+        bind "Tab" { ToggleSession; SwitchToMode "Normal"; }
+        bind "u" { MuteSession; SwitchToMode "Normal"; }
         bind "d" { Detach; }
         bind "s" {
             LaunchOrFocusPlugin "session-manager" {
