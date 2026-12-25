@@ -18,7 +18,7 @@
     prompt = false
 
 [commit]
-    gpgsign = true
+    gpgsign = false
 
 [core]
     excludesfile = ~/dotfiles/.mygitignore
