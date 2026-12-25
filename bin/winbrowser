@@ -1,0 +1,3 @@
+#!/bin/sh
+# Opens a URL in the default browser of Windows, from WSL
+exec /mnt/c/Windows/explorer.exe "$@"
