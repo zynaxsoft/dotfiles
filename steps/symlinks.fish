@@ -2,7 +2,7 @@
 
 function _link -d \
     "1st arg is the file in dotfiles, 2nd arg is the folder \
-    it assumes you kindly put a backslash at the end."
+    it assumes you kindly put a slash at the end."
     set from ~/dotfiles/$argv[1]
     set target (basename $from)
     if test (count $argv) -lt 2
@@ -10,7 +10,8 @@ function _link -d \
     else
         set to ~/$argv[2]$target
     end
-    if not test -L $to
+    mkdir -p (dirname $to)
+    if test -e $to; and not test -L $to
         echo $to is not a symlink. Creating a back up.
         echo mv $to $to.bak
         mv $to $to.bak
@@ -25,7 +26,6 @@ _link .tmux/.tmux.conf
 _link .tmux/.tmux.conf.local
 _link .gitconfig
 
-mkdir -p ~/.config
 _link starship.toml .config/
 _link nvim .config/
 _link fish/config.fish .config/fish/
@@ -39,19 +39,22 @@ _link gitui .config/
 _link bat .config/
 
 _link claude/rules .claude/
-_link claude/commands .claude/
 _link claude/output-styles .claude/
 _link claude/settings.json .claude/
 
 _link gemini/commands .gemini/
-ln -s ~/dotfiles/bacon-prefs.toml ~/.config/bacon/prefs.toml
 
-mkdir -p ~/.cargo
+# the name is different so _link can't be used
+mkdir -p ~/.config/bacon
+ln -sfT ~/dotfiles/bacon-prefs.toml ~/.config/bacon/prefs.toml
+
 _link cargo/config.toml .cargo/
 
-mkdir -p ~/.gnupg
+# gpg refuses to be quiet if others can read this
+mkdir -p -m 700 ~/.gnupg
+chmod 700 ~/.gnupg
 _link .gnupg/gpg.conf .gnupg/
 
-ln -s ~/dotfiles/bin/win32yank.exe ~/dotfiles/bin/win32yank
+ln -sfT ~/dotfiles/bin/win32yank.exe ~/dotfiles/bin/win32yank
 
 functions -e _link
