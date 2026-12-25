@@ -18,3 +18,5 @@ tags
 [._]*.un~
 
 .vscode/
+
+**/.claude/settings.local.json
